@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safa Café | B-17 Multi Gardens Islamabad</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Dispatch Notification Banner -->
+  <div id="notification-banner" class="notification hidden">
+    <i class="fa-solid fa-truck-fast"></i>
+    <div class="notif-text">
+      <strong>Order Status Alert!</strong>
+      <p id="notif-message">Your order has been dispatched from Safa Café!</p>
+    </div>
+    <button onclick="closeNotification()">&times;</button>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <h2>Safa <span>Café</span></h2>
+      <small>B-17 Multi Gardens</small>
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#menu">Menu</a>
+      <a href="#track">Track Order</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="cart-btn" onclick="toggleCart()">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cart-count">0</span>
+      </button>
+      <button class="admin-btn" onclick="openAdminModal()">
+        <i class="fa-solid fa-user-shield"></i> Admin Panel
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Taste the Passion at <span>Safa Café</span></h1>
+      <p> Islamabad's finest Fast Food, Pizza, Biryani, Shawarma & Tikka in Sector B-17 Multi Gardens.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-primary">Explore Menu</a>
+        <a href="#services" class="btn-secondary">Our Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services-section">
+    <h2 class="section-title">Our Premier Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <i class="fa-solid fa-utensils"></i>
+        <h3>Dine-In Experience</h3>
+        <p>A cozy, family-friendly modern ambiance designed for your comfort.</p>
+      </div>
+      <div class="service-card">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <h3>Takeaway & Pickup</h3>
+        <p>Order ahead and pick up your hot, fresh meal without waiting in queue.</p>
+      </div>
+      <div class="service-card">
+        <i class="fa-solid fa-motorcycle"></i>
+        <h3>Fast Home Delivery</h3>
+        <p>Superfast door-step delivery in B-17 Multi Gardens and surrounding sectors.</p>
+      </div>
+      <div class="service-card">
+        <i class="fa-solid fa-cake-candles"></i>
+        <h3>Event Catering</h3>
+        <p>Custom party food packages tailored for all your family gatherings.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="menu-section">
+    <h2 class="section-title">Safa Café Menu</h2>
+    
+    <!-- Category Filter -->
+    <div class="category-filters">
+      <button class="filter-btn active" onclick="filterMenu('all')">All Items</button>
+      <button class="filter-btn" onclick="filterMenu('pizza')">Pizza</button>
+      <button class="filter-btn" onclick="filterMenu('shawarma')">Shawarma</button>
+      <button class="filter-btn" onclick="filterMenu('biryani')">Biryani</button>
+      <button class="filter-btn" onclick="filterMenu('tikka')">Tikka & BBQ</button>
+      <button class="filter-btn" onclick="filterMenu('fastfood')">Burgers & Fries</button>
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menu-grid" class="menu-grid">
+      <!-- Items dynamically populated by JS -->
+    </div>
+  </section>
+
+  <!-- Track Order Section -->
+  <section id="track" class="track-section">
+    <h2 class="section-title">Track Your Order</h2>
+    <div class="track-card">
+      <p>Placed an order? Enter your Tracking ID to check live delivery status:</p>
+      <div class="track-input-group">
+        <input type="text" id="track-id-input" placeholder="Enter Order ID (e.g. SAF-4821)">
+        <button onclick="checkOrderStatus()"><i class="fa-solid fa-magnifying-glass"></i> Check Status</button>
+      </div>
+      <div id="track-result" class="track-result"></div>
+    </div>
+  </section>
+
+  <!-- Cart Sidebar with Delivery Address Form -->
+  <div id="cart-sidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <h3>Your Order & Delivery Address</h3>
+      <button onclick="toggleCart()">&times;</button>
+    </div>
+
+    <div id="cart-items" class="cart-items">
+      <!-- Items populated by JS -->
+    </div>
+
+    <!-- Customer Address Details Form -->
+    <div class="delivery-details-form">
+      <h4><i class="fa-solid fa-location-dot"></i> Delivery Details</h4>
+      <input type="text" id="cust-name" placeholder="Your Full Name *" required />
+      <input type="tel" id="cust-phone" placeholder="WhatsApp / Phone Number *" required />
+      <textarea id="cust-address" rows="2" placeholder="Full Delivery Address (Sector, Block, House #) *" required></textarea>
+    </div>
+
+    <div class="cart-footer">
+      <div class="total-price">
+        <span>Total Amount:</span>
+        <strong id="cart-total">Rs. 0</strong>
+      </div>
+      <button class="whatsapp-order-btn" onclick="checkoutWhatsApp()">
+        <i class="fa-brands fa-whatsapp"></i> Order via WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div id="admin-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Safa Café Admin Dashboard</h2>
+        <span class="close-btn" onclick="closeAdminModal()">&times;</span>
+      </div>
+      <div class="modal-body">
+        
+        <!-- Add New Item Section -->
+        <div class="admin-section">
+          <h3><i class="fa-solid fa-plus"></i> Add New Menu Item</h3>
+          <form id="add-item-form" onsubmit="handleAddItem(event)">
+            <div class="form-group">
+              <input type="text" id="item-name" placeholder="Item Name (e.g. Chicken Tikka)" required />
+              <input type="number" id="item-price" placeholder="Price (PKR)" required />
+            </div>
+            <div class="form-group">
+              <select id="item-category" required>
+                <option value="pizza">Pizza</option>
+                <option value="shawarma">Shawarma</option>
+                <option value="biryani">Biryani</option>
+                <option value="tikka">Tikka & BBQ</option>
+                <option value="fastfood">Burgers & Fries</option>
+              </select>
+              <input type="url" id="item-image" placeholder="Image URL (e.g. https://...)" required />
+            </div>
+            <button type="submit" class="admin-action-btn">Add to Menu</button>
+          </form>
+        </div>
+
+        <hr />
+
+        <!-- Order Management Section -->
+        <div class="admin-section">
+          <h3><i class="fa-solid fa-list-check"></i> Customer Orders & Dispatch Dispatcher</h3>
+          <div class="orders-table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer Info</th>
+                  <th>Delivery Address</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="orders-list">
+                <!-- Orders dynamic render -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Safa Café B-17 Multi Gardens, Islamabad. All rights reserved.</p>
+  </footer>
+  <script async type='module' src='https://interfaces.zapier.com/assets/web-components/zapier-interfaces/zapier-interfaces.esm.js'></script>
+  <zapier-interfaces-chatbot-embed is-popup='true' chatbot-id='cms6i8y4g006v10gme60iwtun'></zapier-interfaces-chatbot-embed>
+  <script src="script.js"></script>
+</body>
+</html>
